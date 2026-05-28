@@ -11,25 +11,30 @@ export const siteConfig = {
   responseRate: "98.09%",
   employees: "301 - 500 People",
   yearEstablished: 2015,
-};
+}
 
-export type Product = {
-  id: string;
-  name: string;
-  category: string;
-  image: string;
-  description: string;
-  minOrder: string;
-  price: string;
-};
+export interface Product {
+  id: string
+  name: string
+  category: string
+  image: string
+  description: string
+  minOrder: string
+  price: string
+}
 
-export const productCategories = [
+export interface ProductCategory {
+  slug: string
+  name: string
+}
+
+export const productCategories: ProductCategory[] = [
   { slug: "all", name: "All Products" },
   { slug: "pickleball", name: "Pickleball" },
   { slug: "ice-hockey", name: "Ice Hockey" },
   { slug: "beach-tennis", name: "Beach Tennis" },
   { slug: "accessories", name: "Sports Accessories" },
-];
+]
 
 export const products: Product[] = [
   {
@@ -164,7 +169,7 @@ export const products: Product[] = [
     minOrder: "500 Pieces",
     price: "$0.50 - $1.20",
   },
-];
+]
 
 export const heroSlides = [
   {
@@ -188,4 +193,4 @@ export const heroSlides = [
     subtitle:
       "Lightweight, durable rackets designed for competitive beach tennis play",
   },
-];
+]
