@@ -1,3 +1,10 @@
+/**
+ * 全局顶部导航栏
+ * - 桌面端：Logo + 水平导航 + CTA 按钮
+ * - 移动端：Logo + CTA + 汉堡菜单（侧滑展开）
+ * - Products 导航项带有下拉菜单，可直接跳转各产品分类
+ * - 使用 sticky 定位 + backdrop-blur 毛玻璃效果
+ */
 "use client";
 
 import Link from "next/link";
@@ -13,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+/** 顶部导航链接配置 */
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
@@ -23,6 +31,12 @@ const navLinks = [
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  /** 判断当前链接是否激活：普通链接精确匹配，Products 前缀匹配 */
+  const isActive = (href: string) =>
+    href === "/products"
+      ? pathname.startsWith("/products")
+      : pathname === href;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">

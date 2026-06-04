@@ -1,3 +1,7 @@
+/**
+ * 站点全局配置 — 公司基本信息、联系方式、运营数据
+ * 修改公司信息时只需编辑此处，全站自动同步
+ */
 export const siteConfig = {
   name: "Beijing Yuguo Tianqi Trading Co., Ltd.",
   shortName: "YGTQ Sports",
@@ -13,16 +17,21 @@ export const siteConfig = {
   yearEstablished: 2015,
 };
 
+/** 产品数据类型定义 */
 export type Product = {
-  id: string;
-  name: string;
-  category: string;
-  image: string;
+  id: string;        // 唯一标识，用于列表 key 和路由
+  name: string;      // 产品名称
+  category: string;  // 所属分类 slug，对应 productCategories 中的 slug
+  image: string;     // 产品主图 URL（阿里云 CDN）
   description: string;
-  minOrder: string;
-  price: string;
+  minOrder: string;  // 最小起订量，B2B 关键信息
+  price: string;     // 价格区间，批发价格式
 };
 
+/**
+ * 产品分类列表 — 用于侧边栏筛选、导航下拉菜单等
+ * slug "all" 为全部分类的占位，不出现在下拉菜单中
+ */
 export const productCategories = [
   { slug: "all", name: "All Products" },
   { slug: "pickleball", name: "Pickleball" },
@@ -31,6 +40,7 @@ export const productCategories = [
   { slug: "accessories", name: "Sports Accessories" },
 ];
 
+/** 全部产品列表 — 图片引用自阿里巴巴国际站 CDN */
 export const products: Product[] = [
   {
     id: "pickleball-paddle-01",
@@ -166,6 +176,7 @@ export const products: Product[] = [
   },
 ];
 
+/** 首页 Hero 轮播图配置 — 每张包含背景图、主标题、副标题 */
 export const heroSlides = [
   {
     image:

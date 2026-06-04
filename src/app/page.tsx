@@ -1,3 +1,15 @@
+/**
+ * 首页 — 独立站核心入口
+ * 由以下区段组成（从上到下）：
+ *   1. HeroSection    — 全屏轮播图，自动 5s 切换
+ *   2. StatsBar       — 数据统计条（年限 / 员工 / 回复率 / 国家数）
+ *   3. FeaturedProducts — 精选产品网格（取前 8 个）
+ *   4. ProductCategories — 分类入口卡片（4 大分类）
+ *   5. WhyChooseUs    — 四大优势介绍
+ *   6. AboutPreview   — 公司简介预览 + CTA
+ *   7. Testimonials   — 客户评价轮播
+ *   8. CTASection     — 底部行动号召区
+ */
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
@@ -19,7 +31,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { heroSlides, products, siteConfig } from "@/lib/site-data";
 
-/* ─────────────── Hero Carousel ─────────────── */
+/* ─────────────── Hero Carousel ───────────────
+ * 自动轮播组件，5 秒切换一张，支持左右箭头和指示点手动切换
+ * 使用 opacity 过渡实现淡入淡出效果
+ */
 function HeroSection() {
   const [current, setCurrent] = useState(0);
 
@@ -127,7 +142,9 @@ function HeroSection() {
   );
 }
 
-/* ─────────────── Stats Bar ─────────────── */
+/* ─────────────── Stats Bar ───────────────
+ * 深蓝背景的统计数据条，展示公司核心运营数据
+ */
 function StatsBar() {
   const stats = [
     { value: "8+", label: "Years Experience" },
@@ -161,7 +178,10 @@ function StatsBar() {
   );
 }
 
-/* ─────────────── Featured Products ─────────────── */
+/* ─────────────── Featured Products ───────────────
+ * 精选产品展示区，取产品列表前 8 项以 4 列网格展示
+ * 每个卡片包含图片、分类标签、名称、描述、价格和起订量
+ */
 function FeaturedProducts() {
   const featured = products.slice(0, 8);
 

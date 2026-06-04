@@ -1,3 +1,12 @@
+/**
+ * 联系我们页 — 客户端组件（含表单交互）
+ * 包含以下区段：
+ *   1. Page Header   — 深蓝背景页头
+ *   2. Contact Info  — 左栏联系方式 + 快速响应统计
+ *   3. Contact Form  — 右栏询盘表单（姓名/公司/邮箱/电话/类型/产品/留言）
+ *   4. Business Scope — 底部服务能力三栏（批发/OEM/样品）
+ * 注意：当前表单为前端演示，提交后仅切换到成功状态，未接入后端
+ */
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -20,11 +29,13 @@ import { siteConfig } from "@/lib/site-data";
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
 
+  /** 表单提交处理 — 目前仅切换到成功展示态，未接入后端 API */
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitted(true);
   };
 
+  /** 联系方式列表 — 图标 + 标签 + 值 + 可点击链接 */
   const contactInfo = [
     {
       icon: Mail,

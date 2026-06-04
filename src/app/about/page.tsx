@@ -1,3 +1,14 @@
+/**
+ * 关于我们页 — 服务端组件（无交互状态，利于 SEO）
+ * 包含以下区段：
+ *   1. Page Header   — 深蓝背景页头 + 背景图
+ *   2. Company Overview — 公司简介 + 关键属性标签
+ *   3. Stats         — 核心数据卡片
+ *   4. Capabilities  — 制造能力 / 品控 / 研发 三栏
+ *   5. Factory       — 工厂展示（深蓝背景反转布局）
+ *   6. Milestones    — 发展里程碑时间线
+ *   7. Main Markets  — 主要市场标签网格
+ */
 import Image from "next/image";
 import Link from "next/link";
 import {

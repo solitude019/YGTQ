@@ -1,3 +1,16 @@
+/**
+ * 根布局 — 全站共享的 HTML 骨架
+ *
+ * 职责：
+ *   - 导出全局 metadata（标题模板、描述、关键词、OpenGraph、robots）
+ *   - 引入全局样式 globals.css
+ *   - 渲染 Header + Footer，children 插入中间
+ *   - 开发环境下挂载 react-dev-inspector
+ *
+ * 注意：
+ *   - metadata 只能在服务端组件中导出，因此本文件不能加 "use client"
+ *   - Header 因包含交互状态已作为客户端组件单独引入
+ */
 import type { Metadata } from "next";
 import { Inspector } from "react-dev-inspector";
 import { Header } from "@/components/header";

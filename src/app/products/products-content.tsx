@@ -1,3 +1,15 @@
+/**
+ * 产品列表页 — 客户端交互组件
+ *
+ * 功能：
+ *   - 从 URL searchParams 读取初始分类（?category=pickleball）
+ *   - 侧边栏：搜索框 + 分类筛选 + 快速联系卡片
+ *   - 主内容区：网格/列表视图切换 + 产品卡片
+ *   - 支持按分类和关键词组合筛选
+ *   - 空结果时展示清除筛选按钮
+ *
+ * 注意：本组件使用 useSearchParams，必须被 <Suspense> 包裹（见 page.tsx）
+ */
 "use client";
 
 import { useState, useMemo } from "react";
@@ -13,12 +25,14 @@ import { products, productCategories } from "@/lib/site-data";
 
 export default function ProductsContent() {
   const searchParams = useSearchParams();
+  /** 从 URL 参数读取初始分类，默认展示全部 */
   const initialCategory = searchParams.get("category") ?? "all";
 
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [searchQuery, setSearchQuery] = useState("");
 
+  /** 根据分类和搜索关键词组合筛选产品 */
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
       const matchCategory =

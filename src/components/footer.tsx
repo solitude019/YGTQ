@@ -1,3 +1,10 @@
+/**
+ * 全局页脚
+ * - 四栏布局：公司简介 + 产品链接 + 公司链接 + 支持/社交
+ * - 深蓝背景（品牌主色 #1B3A5C），白色文字
+ * - 底部版权栏 + 法律链接
+ * - 社交媒体图标预留链接
+ */
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-data";
 import {
@@ -10,6 +17,7 @@ import {
   Linkedin,
 } from "lucide-react";
 
+/** 页脚链接分组 — Products / Company / Support */
 const footerLinks = {
   products: [
     { label: "Pickleball", href: "/products?category=pickleball" },
