@@ -21,7 +21,8 @@ import {
 const footerLinks = {
   products: [
     { label: "Pickleball", href: "/products?category=pickleball" },
-    { label: "Ice Hockey", href: "/products?category=ice-hockey" },
+    { label: "Shuttlecock", href: "/products?category=shuttlecock" },
+    { label: "Badminton racket", href: "/products?category=badminton-racket" },
     { label: "Beach Tennis", href: "/products?category=beach-tennis" },
     { label: "Sports Accessories", href: "/products?category=accessories" },
   ],
@@ -42,9 +43,9 @@ const footerLinks = {
 export function Footer() {
   return (
     <footer className="bg-[#1B3A5C] text-white">
-      <div className="container mx-auto px-4 lg:px-8">
+      <div className="container mx-auto px-2 lg:px-8">
         {/* Main Footer */}
-        <div className="grid gap-8 py-12 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 py-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">

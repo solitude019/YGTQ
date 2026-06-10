@@ -141,17 +141,13 @@ export default function AboutPage() {
                 Beijing Yu Guo Tian Qi Co., Ltd.
               </h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
-                Beijing Yu Guo Tian Qi Co., Ltd. is an established manufacturer
-                and global supplier specializing in premium balls and sports
-                accessories. With eight years of industry experience, we focus on
-                Pickleball, Ice Hockey, Beach Tennis, and related products.
+                Bejing Yuguotianqi Co., Ltd. is a family-owned enterprise dedicated to the high-net-worth group of the fashion sports sector. Weexcel in OEM, ODM and creative customization services, backed by strong independent R&D capabilities, and uphold animpeccable standard for product quality and customer service.
               </p>
               <p className="mt-3 text-muted-foreground leading-relaxed">
-                Our commitment to excellence is reflected in stringent quality
-                control and advanced manufacturing facilities, ensuring
-                outstanding product durability and performance for customers
-                worldwide. We serve clients across 50+ countries with consistent
-                quality and reliable delivery.
+                We have established in-depth and long-term partnerships with business clients across more than 50 countries wordwide,providing one-stop premium fashion sports solutions. Our core value is to help you build a differentiated market position with highprofit margins and competitive edges in your local market, instead of engaging in exhausting price competition.
+              </p>
+              <p className="mt-3 text-muted-foreground leading-relaxed">
+                Our seasoned team members each specialize in core professional felds including product development, creative design, brandpromotion and localized marketing strategy. We work as a cohesive team to deliver premium all-round support for our partners,and stand ready to act as your reliable back-end team, empowering you to achieve outstanding success both locally and globally.
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-4">

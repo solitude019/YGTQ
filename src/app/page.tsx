@@ -2,9 +2,9 @@
  * 首页 — 独立站核心入口
  * 由以下区段组成（从上到下）：
  *   1. HeroSection    — 全屏轮播图，自动 5s 切换
- *   2. StatsBar       — 数据统计条（年限 / 员工 / 回复率 / 国家数）
- *   3. FeaturedProducts — 精选产品网格（取前 8 个）
- *   4. ProductCategories — 分类入口卡片（4 大分类）
+ *   2. StatsBar       — 数据统计条（年限 / 员工 / 出口年限 / 国家数）
+ *   3. FeaturedProducts — 精选产品网格（取前 8 个）先去掉
+ *   4. ProductCategories — 分类入口卡片（4大分类）
  *   5. WhyChooseUs    — 四大优势介绍
  *   6. AboutPreview   — 公司简介预览 + CTA
  *   7. Testimonials   — 客户评价轮播
@@ -54,7 +54,7 @@ function HeroSection() {
   }, [next]);
 
   return (
-    <section className="relative h-[200px] md:h-[300px] overflow-hidden bg-[#1B3A5C]">
+    <section className="relative h-[200px] md:h-[400px] overflow-hidden bg-[#1B3A5C]">
       {/* Slides */}
       {heroSlides.map((slide, idx) => (
         <div
@@ -101,7 +101,7 @@ function HeroSection() {
               asChild
               variant="outline"
               size="lg"
-              className="border-white/30 text-white hover:bg-white/10"
+              className="bg-white text-black border-white/30 hover:bg-gray-100"
             >
               <Link href="/contact">Contact Us</Link>
             </Button>
@@ -147,10 +147,10 @@ function HeroSection() {
  */
 function StatsBar() {
   const stats = [
-    { value: "8+", label: "Years Experience" },
-    { value: "300+", label: "Employees" },
-    { value: "98%", label: "Response Rate" },
-    { value: "50+", label: "Countries Served" },
+    { value: "30+", label: "Years Experience" },
+    { value: "500+", label: "Employees" },
+    { value: "20+", label: "Years Export Experience" },
+    { value: "150+", label: "Countries Served" },
   ];
 
   return (
@@ -189,9 +189,9 @@ function FeaturedProducts() {
     <section className="py-10 md:py-14">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="mb-7 text-center">
-          <Badge variant="secondary" className="mb-2">
+          {/* <Badge variant="secondary" className="mb-2">
             Our Products
-          </Badge>
+          </Badge> */}
           <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
             Featured Products
           </h2>
@@ -302,9 +302,9 @@ function ProductCategories() {
     <section className="bg-gray-50 py-10 md:py-14">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="mb-7 text-center">
-          <Badge variant="secondary" className="mb-2">
+          {/* <Badge variant="secondary" className="mb-2">
             Categories
-          </Badge>
+          </Badge> */}
           <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
             Product Categories
           </h2>
@@ -341,6 +341,18 @@ function ProductCategories() {
             </Link>
           ))}
         </div>
+                <div className="mt-7 text-center">
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="border-[#1B3A5C] text-[#1B3A5C] hover:bg-[#1B3A5C] hover:text-white"
+          >
+            <Link href="/products">
+              View All Products <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );
@@ -376,17 +388,17 @@ function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-10 md:py-14">
+    <section className="py-10 md:py-12">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="mb-7 text-center">
-          <Badge variant="secondary" className="mb-2">
+          {/* <Badge variant="secondary" className="mb-2">
             Why Us
-          </Badge>
+          </Badge> */}
           <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
             Why Choose YGTQ Sports
           </h2>
           <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-            With 8+ years of industry experience, we deliver premium sports
+            With 30+ years of industry experience, we deliver premium sports
             equipment backed by professional service and reliable supply chain.
           </p>
         </div>
@@ -434,33 +446,28 @@ function AboutPreview() {
             </div>
             {/* Stats overlay */}
             <div className="absolute -bottom-4 -right-4 md:bottom-6 md:right-6 rounded-xl bg-[#E8763A] p-5 text-white shadow-lg">
-              <div className="text-3xl font-bold">8+</div>
+              <div className="text-3xl font-bold">30+</div>
               <div className="text-sm text-white/80">Years of Excellence</div>
             </div>
           </div>
 
           {/* Right: Content */}
           <div className="text-white">
-            <Badge className="bg-white/10 text-white border-0 hover:bg-white/20">
+            {/* <Badge className="bg-white/10 text-white border-0 hover:bg-white/20">
               About Us
-            </Badge>
+            </Badge> */}
             <h2 className="mt-3 text-2xl font-bold md:text-3xl">
               Your Trusted Sports Equipment Partner
             </h2>
             <p className="mt-4 text-white/70 leading-relaxed">
-              Beijing Yu Guo Tian Qi Co., Ltd. is an established manufacturer
-              and global supplier specializing in premium balls and sports
-              accessories. With eight years of industry experience, we focus on
-              Pickleball, Ice Hockey, Beach Tennis, and related products.
+              Bejing Yuguotianqi Co., Ltd. is a family-owned enterprise dedicated to the high-net-worth group of the fashion sports sector. Weexcel in OEM, ODM and creative customization services, backed by strong independent R&D capabilities, and uphold animpeccable standard for product quality and customer service.
             </p>
-            <p className="mt-3 text-white/70 leading-relaxed">
-              Our commitment to excellence is reflected in stringent quality
-              control and advanced manufacturing facilities, ensuring outstanding
-              product durability and performance for customers worldwide.
-            </p>
+            {/* <p className="mt-3 text-white/70 leading-relaxed">
+              We have established in-depth and long-term partnerships with business clients across more than 50 countries wordwide,providing one-stop premium fashion sports solutions. Our core value is to help you build a differentiated market position with highprofit margins and competitive edges in your local market, instead of engaging in exhausting price competition.
+            </p> */}
             <ul className="mt-5 space-y-2">
               {[
-                "300+ employees with specialized expertise",
+                "500+ employees with specialized expertise",
                 "Advanced manufacturing & quality control",
                 "OEM/ODM services available",
                 "Fast response within 2 hours",
@@ -510,9 +517,9 @@ function Testimonials() {
     <section className="bg-gray-50 py-10 md:py-14">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="mb-7 text-center">
-          <Badge variant="secondary" className="mb-2">
+          {/* <Badge variant="secondary" className="mb-2">
             Testimonials
-          </Badge>
+          </Badge> */}
           <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
             What Our Clients Say
           </h2>
@@ -551,13 +558,13 @@ function Testimonials() {
 /* ─────────────── CTA Section ─────────────── */
 function CTASection() {
   return (
-    <section className="py-10 md:py-14">
+    <section className="py-8 md:py-10">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="rounded-2xl bg-gradient-to-r from-[#1B3A5C] to-[#2A5580] p-6 md:p-10 text-center text-white">
+        <div className="rounded-2xl bg-gradient-to-r f p-6 md:p-10 text-center text-[#1B3A5C]">
           <h2 className="text-2xl font-bold md:text-3xl">
             Ready to Start Your Order?
           </h2>
-          <p className="mt-3 text-white/70 max-w-xl mx-auto">
+          <p className="mt-3 text-[#1B3A5C] max-w-xl mx-auto">
             Get competitive pricing on premium sports equipment. Contact us today
             for a free quote and product samples.
           </p>
@@ -571,9 +578,8 @@ function CTASection() {
             </Button>
             <Button
               asChild
-              variant="outline"
               size="lg"
-              className="border-white/30 text-white hover:bg-white/10"
+              className="bg-[#24528F] hover:bg-[#1B3A5C] text-white"
             >
               <Link href="/products">Browse Products</Link>
             </Button>

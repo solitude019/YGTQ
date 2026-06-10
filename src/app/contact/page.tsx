@@ -112,7 +112,7 @@ export default function ContactPage() {
             ))}
 
             {/* Quick Stats */}
-            <Card className="border-0 bg-[#1B3A5C] text-white">
+            {/* <Card className="border-0 bg-[#1B3A5C] text-white">
               <CardContent className="p-5">
                 <h3 className="font-semibold flex items-center gap-2">
                   <MessageSquare className="h-4 w-4" />
@@ -133,7 +133,7 @@ export default function ContactPage() {
                   </div>
                 </div>
               </CardContent>
-            </Card>
+            </Card> */}
           </div>
 
           {/* Contact Form */}

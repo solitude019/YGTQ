@@ -9,11 +9,11 @@ export const siteConfig = {
     "Professional manufacturer and global supplier specializing in premium Pickleball, Ice Hockey, Beach Tennis equipment and sports accessories.",
   url: "https://bjygtq.en.alibaba.com",
   email: "yuguotianqi@hotmail.com",
-  phone: "+86-10-8888-6666",
+  phone: "+86-18618437055",
   address: "Beijing, China",
-  responseTime: "≤2h",
-  responseRate: "98.09%",
-  employees: "301 - 500 People",
+  // responseTime: "≤2h",
+  // responseRate: "98.09%",
+  employees: "501 - 1000 People",
   yearEstablished: 2015,
 };
 
@@ -35,7 +35,8 @@ export type Product = {
 export const productCategories = [
   { slug: "all", name: "All Products" },
   { slug: "pickleball", name: "Pickleball" },
-  { slug: "ice-hockey", name: "Ice Hockey" },
+  { slug: "shuttlecock", name: "Shuttlecock" },
+  { slug: "badminton-racket", name: "Badminton racket" },
   { slug: "beach-tennis", name: "Beach Tennis" },
   { slug: "accessories", name: "Sports Accessories" },
 ];
