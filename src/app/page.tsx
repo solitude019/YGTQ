@@ -54,7 +54,7 @@ function HeroSection() {
   }, [next]);
 
   return (
-    <section className="relative h-[333px] md:h-[400px] overflow-hidden bg-[#1B3A5C]">
+    <section className="relative h-[200px] md:h-[300px] overflow-hidden bg-[#1B3A5C]">
       {/* Slides */}
       {heroSlides.map((slide, idx) => (
         <div
@@ -160,7 +160,7 @@ function StatsBar() {
           {stats.map((stat, idx) => (
             <div
               key={idx}
-              className={`flex flex-col items-center py-8 text-center text-white ${
+              className={`flex flex-col items-center py-4 text-center text-white ${
                 idx < stats.length - 1
                   ? "md:border-r border-white/10"
                   : ""
