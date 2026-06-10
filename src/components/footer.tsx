@@ -45,7 +45,7 @@ export function Footer() {
     <footer className="bg-[#1B3A5C] text-white">
       <div className="container mx-auto px-2 lg:px-8">
         {/* Main Footer */}
-        <div className="grid gap-4 py-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 py-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
@@ -135,7 +135,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex gap-3">
+            {/* <div className="mt-6 flex gap-3">
               <a
                 href="#"
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
@@ -164,7 +164,7 @@ export function Footer() {
               >
                 <Linkedin className="h-4 w-4" />
               </a>
-            </div>
+            </div> */}
           </div>
         </div>
 

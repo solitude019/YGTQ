@@ -34,20 +34,20 @@ export const metadata = {
 
 export default function AboutPage() {
   const stats = [
-    { icon: Users, value: "301-500", label: "Employees" },
-    { icon: Globe, value: "50+", label: "Countries Served" },
+    { icon: Users, value: "501-1000", label: "Employees" },
+    { icon: Globe, value: "150+", label: "Countries Served" },
     { icon: Shield, value: "98.09%", label: "Response Rate" },
     { icon: Clock, value: "≤2h", label: "Response Time" },
   ];
 
-  const milestones = [
-    { year: "2015", event: "Company founded in Beijing, China" },
-    { year: "2017", event: "Expanded to Ice Hockey product line" },
-    { year: "2019", event: "Started Beach Tennis equipment production" },
-    { year: "2021", event: "Achieved 50+ countries export coverage" },
-    { year: "2023", event: "Expanded factory with advanced automation" },
-    { year: "2024", event: "Launched premium Pickleball equipment line" },
-  ];
+  // const milestones = [
+  //   { year: "2015", event: "Company founded in Beijing, China" },
+  //   { year: "2017", event: "Expanded to Ice Hockey product line" },
+  //   { year: "2019", event: "Started Beach Tennis equipment production" },
+  //   { year: "2021", event: "Achieved 50+ countries export coverage" },
+  //   { year: "2023", event: "Expanded factory with advanced automation" },
+  //   { year: "2024", event: "Launched premium Pickleball equipment line" },
+  // ];
 
   const capabilities = [
     {
@@ -113,7 +113,7 @@ export default function AboutPage() {
       </section>
 
       {/* Company Overview */}
-      <section className="py-16 md:py-20">
+      <section className="py-10 md:py-14">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div className="relative">
@@ -128,7 +128,7 @@ export default function AboutPage() {
                 />
               </div>
               <div className="absolute -bottom-4 -right-4 rounded-xl bg-[#E8763A] p-5 text-white shadow-lg">
-                <div className="text-3xl font-bold">8+</div>
+                <div className="text-3xl font-bold">30+</div>
                 <div className="text-sm text-white/80">Years Experience</div>
               </div>
             </div>
@@ -180,7 +180,7 @@ export default function AboutPage() {
                       Employees
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      301 - 500 People
+                      501 - 1000 People
                     </p>
                   </div>
                 </div>
@@ -382,7 +382,7 @@ export default function AboutPage() {
               Our Main Markets
             </h2>
             <p className="mt-2 text-muted-foreground max-w-xl mx-auto">
-              Serving customers across 50+ countries with reliable supply chain
+              Serving customers across 150+ countries with reliable supply chain
               and competitive pricing.
             </p>
           </div>
