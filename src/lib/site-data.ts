@@ -180,8 +180,7 @@ export const products: Product[] = [
 /** 首页 Hero 轮播图配置 — 每张包含背景图、主标题、副标题 */
 export const heroSlides = [
   {
-    image:
-      "https://s.alicdn.com/@sc01/kf/H97d13b9a1bb04563895d50eca6d71cbfP.jpg",
+    image: "/factory-gate.jpg",
     title: "Premium Pickleball Equipment",
     subtitle:
       "Professional-grade paddles, balls, and accessories for players at every level",
