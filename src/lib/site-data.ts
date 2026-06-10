@@ -7,7 +7,7 @@ export const siteConfig = {
   shortName: "YGTQ Sports",
   description:
     "Professional manufacturer and global supplier specializing in premium Pickleball, Ice Hockey, Beach Tennis equipment and sports accessories.",
-  url: "https://bjygtq.en.alibaba.com",
+  url: "https://tianqifactory.com",
   email: "yuguotianqi@hotmail.com",
   phone: "+86-18618437055",
   address: "Beijing, China",

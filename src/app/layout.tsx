@@ -43,6 +43,8 @@ export const metadata: Metadata = {
       "Professional manufacturer and global supplier of Pickleball, Ice Hockey, Beach Tennis equipment.",
     locale: "en_US",
     type: "website",
+    siteName: "YGTQ Sports",
+    url: "https://tianqifactory.com",
   },
   robots: {
     index: true,
