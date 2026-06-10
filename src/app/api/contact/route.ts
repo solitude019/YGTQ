@@ -1,23 +1,19 @@
 /**
- * 联系表单提交 API — 接收前端表单数据，通过 Gmail SMTP 发送询盘邮件
+ * 联系表单提交 API — 接收前端表单数据，通过 Resend 发送询盘邮件
  *
  * 环境变量依赖：
- *   SMTP_USER     — Gmail 邮箱地址（如 yourname@gmail.com）
- *   SMTP_PASS     — Gmail 应用专用密码（非登录密码，见下方说明）
- *   CONTACT_EMAIL —（可选）收件邮箱，默认使用 siteConfig.email
+ *   RESEND_API_KEY — Resend 邮件服务 API 密钥，获取方式见下方
  *
- * Gmail 应用专用密码获取方式：
- *   1. 前往 https://myaccount.google.com/security
- *   2. 确保已开启两步验证（2-Step Verification）
- *   3. 在"应用专用密码"（App passwords）中生成一个新密码
- *   4. 选择"邮件"和"其他（自定义名称）"，点击生成
- *   5. 将生成的 16 位密码填入 SMTP_PASS 环境变量
- *
- * 注意：Gmail SMTP 每日发送限额约 500 封，对于外贸询盘场景完全足够。
+ * 快速开始：
+ *   1. 前往 https://resend.com 注册免费账号（免费额度 100 封/天）
+ *   2. 在 Dashboard → API Keys 创建密钥
+ *   3. 将密钥添加到项目环境变量 RESEND_API_KEY
+ *   4. （可选）在 Resend 中验证自定义域名，否则只能发送到注册邮箱
+ *   5. （可选）设置 CONTACT_EMAIL 指定收件邮箱，默认使用 siteConfig.email
  */
 
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import { siteConfig } from "@/lib/site-data";
 
 /** 询盘表单请求数据结构 */
@@ -53,29 +49,14 @@ export async function POST(request: Request) {
     }
 
     // ——— 环境变量检查 ———
-    const smtpUser = process.env.SMTP_USER;
-    const smtpPass = process.env.SMTP_PASS;
-    if (!smtpUser || !smtpPass) {
-      console.error("[contact] SMTP_USER / SMTP_PASS is not configured.");
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error("[contact] RESEND_API_KEY is not configured.");
       return NextResponse.json(
-        {
-          error:
-            "Email service is not configured. Please set SMTP_USER and SMTP_PASS.",
-        },
+        { error: "Email service is not configured. Please set RESEND_API_KEY." },
         { status: 500 }
       );
     }
-
-    // ——— 创建 Gmail SMTP 传输器 ———
-    const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true, // SSL
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
 
     // ——— 组装邮件内容 ———
     const recipientEmail = process.env.CONTACT_EMAIL || siteConfig.email;
@@ -124,20 +105,29 @@ export async function POST(request: Request) {
     `;
 
     // ——— 发送邮件 ———
-    await transporter.sendMail({
-      from: `"YGTQ Sports Website" <${smtpUser}>`, // 发件人显示名 + Gmail 地址
-      to: recipientEmail, // 收件人（默认 yuguotianqi@hotmail.com）
-      replyTo: data.email, // 直接回复可联系到客户
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from: "YGTQ Sports <onboarding@resend.dev>",
+      to: recipientEmail,
       subject,
       text: textBody,
       html: htmlBody,
+      replyTo: data.email, // 直接回复可联系到客户
     });
+
+    if (error) {
+      console.error("[contact] Resend send error:", error);
+      return NextResponse.json(
+        { error: "Failed to send email. Please try again later." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({ success: true });
   } catch (err) {
-    console.error("[contact] Email send error:", err);
+    console.error("[contact] Unexpected error:", err);
     return NextResponse.json(
-      { error: "Failed to send email. Please try again later." },
+      { error: "Internal server error." },
       { status: 500 }
     );
   }
