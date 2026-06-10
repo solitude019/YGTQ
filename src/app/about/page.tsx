@@ -99,9 +99,9 @@ export default function AboutPage() {
           />
         </div>
         <div className="relative container mx-auto px-4 lg:px-8 text-center text-white">
-          <Badge className="bg-white/10 text-white border-0 mb-3">
+          {/* <Badge className="bg-white/10 text-white border-0 mb-3">
             About Us
-          </Badge>
+          </Badge> */}
           <h1 className="text-3xl font-bold md:text-4xl">
             About YGTQ Sports
           </h1>
@@ -134,9 +134,9 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <Badge variant="secondary" className="mb-3">
+              {/* <Badge variant="secondary" className="mb-3">
                 Company Overview
-              </Badge>
+              </Badge> */}
               <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
                 Beijing Yu Guo Tian Qi Co., Ltd.
               </h2>
@@ -224,12 +224,12 @@ export default function AboutPage() {
       </section>
 
       {/* Capabilities */}
-      <section className="py-16 md:py-20" id="quality">
+      <section className="py-10 md:py-14" id="quality">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="mb-10 text-center">
-            <Badge variant="secondary" className="mb-3">
+            {/* <Badge variant="secondary" className="mb-3">
               Our Capabilities
-            </Badge>
+            </Badge> */}
             <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
               What Sets Us Apart
             </h2>
@@ -273,13 +273,13 @@ export default function AboutPage() {
       </section>
 
       {/* Factory Section */}
-      <section className="bg-[#1B3A5C] py-16 md:py-20" id="factory">
+      <section className="bg-[#1B3A5C] py-10 md:py-14" id="factory">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div className="text-white order-2 lg:order-1">
-              <Badge className="bg-white/10 text-white border-0 mb-3">
+              {/* <Badge className="bg-white/10 text-white border-0 mb-3">
                 Factory Tour
-              </Badge>
+              </Badge> */}
               <h2 className="text-2xl font-bold md:text-3xl">
                 Our Manufacturing Facility
               </h2>
@@ -338,8 +338,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Milestones */}
-      <section className="py-16 md:py-20">
+      {/* Milestones - 隐藏里程碑展示，保留代码 */}
+      {/* <section className="py-10 md:py-14">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="mb-10 text-center">
             <Badge variant="secondary" className="mb-3">
@@ -369,15 +369,15 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Main Markets */}
-      <section className="bg-gray-50 py-16 md:py-20">
+      <section className="bg-gray-50 py-10 md:py-14">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="mb-10 text-center">
-            <Badge variant="secondary" className="mb-3">
+            {/* <Badge variant="secondary" className="mb-3">
               Global Reach
-            </Badge>
+            </Badge> */}
             <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
               Our Main Markets
             </h2>

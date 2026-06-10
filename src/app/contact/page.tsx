@@ -360,12 +360,12 @@ export default function ContactPage() {
       </div>
 
       {/* Map placeholder / Business scope */}
-      <section className="bg-gray-50 py-16 md:py-20">
+      <section className="bg-gray-50 py-10 md:py-14">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center mb-10">
-            <Badge variant="secondary" className="mb-3">
+            {/* <Badge variant="secondary" className="mb-3">
               Business Scope
-            </Badge>
+            </Badge> */}
             <h2 className="text-2xl font-bold text-[#1B3A5C]">
               Our Service Capabilities
             </h2>
