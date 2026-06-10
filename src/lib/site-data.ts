@@ -8,7 +8,7 @@ export const siteConfig = {
   description:
     "Professional manufacturer and global supplier specializing in premium Pickleball, Ice Hockey, Beach Tennis equipment and sports accessories.",
   url: "https://bjygtq.en.alibaba.com",
-  email: "info@ygtqsports.com",
+  email: "yuguotianqi@hotmail.com",
   phone: "+86-10-8888-6666",
   address: "Beijing, China",
   responseTime: "≤2h",

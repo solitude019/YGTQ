@@ -54,7 +54,7 @@ function HeroSection() {
   }, [next]);
 
   return (
-    <section className="relative h-[500px] md:h-[600px] overflow-hidden bg-[#1B3A5C]">
+    <section className="relative h-[333px] md:h-[400px] overflow-hidden bg-[#1B3A5C]">
       {/* Slides */}
       {heroSlides.map((slide, idx) => (
         <div
