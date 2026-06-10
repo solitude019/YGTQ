@@ -166,7 +166,7 @@ function StatsBar() {
                   : ""
               }`}
             >
-              <span className="text-3xl font-bold md:text-4xl">
+              <span className="text-xl font-bold md:text-2xl">
                 {stat.value}
               </span>
               <span className="mt-1 text-sm text-white/60">{stat.label}</span>
@@ -183,13 +183,13 @@ function StatsBar() {
  * 每个卡片包含图片、分类标签、名称、描述、价格和起订量
  */
 function FeaturedProducts() {
-  const featured = products.slice(0, 8);
+  const featured = products.slice(0, 4);
 
   return (
-    <section className="py-16 md:py-20">
+    <section className="py-10 md:py-14">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="mb-10 text-center">
-          <Badge variant="secondary" className="mb-3">
+        <div className="mb-7 text-center">
+          <Badge variant="secondary" className="mb-2">
             Our Products
           </Badge>
           <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
@@ -241,7 +241,7 @@ function FeaturedProducts() {
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-7 text-center">
           <Button
             asChild
             variant="outline"
@@ -299,10 +299,10 @@ function ProductCategories() {
   ];
 
   return (
-    <section className="bg-gray-50 py-16 md:py-20">
+    <section className="bg-gray-50 py-10 md:py-14">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="mb-10 text-center">
-          <Badge variant="secondary" className="mb-3">
+        <div className="mb-7 text-center">
+          <Badge variant="secondary" className="mb-2">
             Categories
           </Badge>
           <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
@@ -376,10 +376,10 @@ function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-16 md:py-20">
+    <section className="py-10 md:py-14">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="mb-10 text-center">
-          <Badge variant="secondary" className="mb-3">
+        <div className="mb-7 text-center">
+          <Badge variant="secondary" className="mb-2">
             Why Us
           </Badge>
           <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
@@ -417,7 +417,7 @@ function WhyChooseUs() {
 /* ─────────────── About Preview ─────────────── */
 function AboutPreview() {
   return (
-    <section className="bg-[#1B3A5C] py-16 md:py-20">
+    <section className="bg-[#1B3A5C] py-10 md:py-14">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           {/* Left: Image */}
@@ -507,10 +507,10 @@ function Testimonials() {
   ];
 
   return (
-    <section className="bg-gray-50 py-16 md:py-20">
+    <section className="bg-gray-50 py-10 md:py-14">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="mb-10 text-center">
-          <Badge variant="secondary" className="mb-3">
+        <div className="mb-7 text-center">
+          <Badge variant="secondary" className="mb-2">
             Testimonials
           </Badge>
           <h2 className="text-2xl font-bold text-[#1B3A5C] md:text-3xl">
@@ -551,9 +551,9 @@ function Testimonials() {
 /* ─────────────── CTA Section ─────────────── */
 function CTASection() {
   return (
-    <section className="py-16 md:py-20">
+    <section className="py-10 md:py-14">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="rounded-2xl bg-gradient-to-r from-[#1B3A5C] to-[#2A5580] p-8 md:p-14 text-center text-white">
+        <div className="rounded-2xl bg-gradient-to-r from-[#1B3A5C] to-[#2A5580] p-6 md:p-10 text-center text-white">
           <h2 className="text-2xl font-bold md:text-3xl">
             Ready to Start Your Order?
           </h2>
@@ -590,7 +590,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <StatsBar />
-      <FeaturedProducts />
+      {/* <FeaturedProducts /> */}
       <ProductCategories />
       <WhyChooseUs />
       <AboutPreview />
