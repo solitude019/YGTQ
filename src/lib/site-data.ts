@@ -11,8 +11,8 @@ export const siteConfig = {
   email: "yuguotianqi@hotmail.com",
   phone: "+86-18618437055",
   address: "Beijing, China",
-  // responseTime: "≤2h",
-  // responseRate: "98.09%",
+  responseTime: "≤2h",
+  responseRate: "98.09%",
   employees: "501 - 1000 People",
   yearEstablished: 2015,
 };

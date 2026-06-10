@@ -3,9 +3,10 @@
  * 包含以下区段：
  *   1. Page Header   — 深蓝背景页头
  *   2. Contact Info  — 左栏联系方式 + 快速响应统计
- *   3. Contact Form  — 右栏询盘表单（姓名/公司/邮箱/电话/类型/产品/留言）
+ *   3. Contact Form  — 右栏询盘表单，提交至 /api/contact 发送邮件
  *   4. Business Scope — 底部服务能力三栏（批发/OEM/样品）
- * 注意：当前表单为前端演示，提交后仅切换到成功状态，未接入后端
+ *
+ * 邮件发送依赖环境变量 RESEND_API_KEY，详见 /src/app/api/contact/route.ts
  */
 "use client";
 
@@ -18,6 +19,8 @@ import {
   Send,
   MessageSquare,
   CheckCircle2,
+  AlertCircle,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,13 +29,57 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { siteConfig } from "@/lib/site-data";
 
-export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
+/** 表单提交状态 */
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
-  /** 表单提交处理 — 目前仅切换到成功展示态，未接入后端 API */
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+export default function ContactPage() {
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  /**
+   * 表单提交处理 — 收集表单数据，POST 到 /api/contact
+   * 后端通过 Resend 邮件服务将询盘发送到配置的收件邮箱
+   */
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setStatus("submitting");
+    setErrorMessage("");
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      name: formData.get("name") as string,
+      company: formData.get("company") as string,
+      email: formData.get("email") as string,
+      phone: formData.get("phone") as string,
+      inquiryType: formData.get("inquiryType") as string,
+      product: formData.get("product") as string,
+      message: formData.get("message") as string,
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to send message.");
+      }
+
+      setStatus("success");
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+    }
   };
 
   /** 联系方式列表 — 图标 + 标签 + 值 + 可点击链接 */
@@ -138,7 +185,8 @@ export default function ContactPage() {
 
           {/* Contact Form */}
           <div className="lg:col-span-2">
-            {submitted ? (
+            {/* ——— 提交成功状态 ——— */}
+            {status === "success" ? (
               <Card className="border-0 shadow-sm">
                 <CardContent className="flex flex-col items-center justify-center py-16">
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
@@ -148,12 +196,15 @@ export default function ContactPage() {
                     Message Sent!
                   </h3>
                   <p className="mt-2 text-center text-muted-foreground max-w-md">
-                    Thank you for contacting us. We&apos;ll get back to you within
-                    2 hours during business hours.
+                    Thank you for contacting us. We&apos;ll get back to you
+                    within 2 hours during business hours.
                   </p>
                   <Button
                     className="mt-6 bg-[#1B3A5C] hover:bg-[#2A5580]"
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => {
+                      setStatus("idle");
+                      setErrorMessage("");
+                    }}
                   >
                     Send Another Message
                   </Button>
@@ -170,10 +221,15 @@ export default function ContactPage() {
                     possible.
                   </p>
 
-                  <form
-                    onSubmit={handleSubmit}
-                    className="mt-6 space-y-5"
-                  >
+                  {/* ——— 错误提示 ——— */}
+                  {status === "error" && errorMessage && (
+                    <div className="mt-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                      <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+
+                  <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label className="mb-1.5 block text-sm font-medium text-[#1B3A5C]">
@@ -183,6 +239,7 @@ export default function ContactPage() {
                           required
                           placeholder="Your full name"
                           name="name"
+                          disabled={status === "submitting"}
                         />
                       </div>
                       <div>
@@ -192,6 +249,7 @@ export default function ContactPage() {
                         <Input
                           placeholder="Your company"
                           name="company"
+                          disabled={status === "submitting"}
                         />
                       </div>
                     </div>
@@ -206,6 +264,7 @@ export default function ContactPage() {
                           type="email"
                           placeholder="your@email.com"
                           name="email"
+                          disabled={status === "submitting"}
                         />
                       </div>
                       <div>
@@ -216,6 +275,7 @@ export default function ContactPage() {
                           type="tel"
                           placeholder="+1 (555) 000-0000"
                           name="phone"
+                          disabled={status === "submitting"}
                         />
                       </div>
                     </div>
@@ -241,6 +301,7 @@ export default function ContactPage() {
                               value={type}
                               className="accent-[#1B3A5C]"
                               defaultChecked={type === "Price Inquiry"}
+                              disabled={status === "submitting"}
                             />
                             {type}
                           </label>
@@ -255,6 +316,7 @@ export default function ContactPage() {
                       <Input
                         placeholder="e.g., Pickleball Paddles, Ice Hockey Sticks"
                         name="product"
+                        disabled={status === "submitting"}
                       />
                     </div>
 
@@ -267,6 +329,7 @@ export default function ContactPage() {
                         placeholder="Tell us about your requirements, order quantity, and any specific needs..."
                         rows={5}
                         name="message"
+                        disabled={status === "submitting"}
                       />
                     </div>
 
@@ -274,9 +337,19 @@ export default function ContactPage() {
                       type="submit"
                       size="lg"
                       className="bg-[#E8763A] hover:bg-[#d06a30] text-white"
+                      disabled={status === "submitting"}
                     >
-                      <Send className="mr-2 h-4 w-4" />
-                      Send Message
+                      {status === "submitting" ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Sending...
+                        </>
+                      ) : (
+                        <>
+                          <Send className="mr-2 h-4 w-4" />
+                          Send Message
+                        </>
+                      )}
                     </Button>
                   </form>
                 </CardContent>
