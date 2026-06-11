@@ -19,14 +19,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "YGTQ Sports - Premium Pickleball, Badminton‌ & Tennis Equipment",
+    default: "YGTQ Sports - Premium Pickleball, Badminton & Tennis Equipment",
     template: "%s | YGTQ Sports",
   },
   description:
-    "Beijing Yuguo Tianqi Trading Co., Ltd. - Professional manufacturer and global supplier specializing in premium Pickleball, Badminton‌, Tennis equipment and sports accessories.",
+    "Beijing Yuguo Tianqi Trading Co., Ltd. - Professional manufacturer and global supplier specializing in premium Pickleball, Badminton, Tennis equipment and sports accessories.",
   keywords: [
     "Pickleball Paddle",
-    "Badminton‌",
+    "Badminton",
     "Tennis",
     "Sports Accessories",
     "Sports Equipment",

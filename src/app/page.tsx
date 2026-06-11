@@ -259,8 +259,8 @@ function FeaturedProducts() {
 }
 
 const productCategories = [
+  { slug: "badminton", name: "Badminton" },
   { slug: "pickleball", name: "Pickleball" },
-  { slug: "badminton‌", name: "Badminton‌" },
   { slug: "tennis", name: "Tennis" },
   { slug: "accessories", name: "Sports Accessories" },
 ];
@@ -269,18 +269,18 @@ const productCategories = [
 function ProductCategories() {
   const categories = [
     {
-      name: "Badminton‌",
+      name: "Badminton",
       description: "Professional sticks, pucks, and protective gear for the game",
-      image:"/badminton‌.jpg",
-      slug: "badminton‌",
-      count: 4,
+      image:"/badminton.jpg",
+      slug: "badminton",
+      count: 6,
     },
     {
       name: "Pickleball",
       description: "Premium paddles, balls, nets and accessories for all skill levels",
       image:"/pickball.jpg",
       slug: "pickleball",
-      count: 3,
+      count: 6,
     },
     {
       name: "Tennis",

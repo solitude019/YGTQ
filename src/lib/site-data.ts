@@ -6,7 +6,7 @@ export const siteConfig = {
   name: "Beijing Yuguo Tianqi Trading Co., Ltd.",
   shortName: "YGTQ Sports",
   description:
-    "Professional manufacturer and global supplier specializing in premium Pickleball, Badminton‌, Tennis equipment and sports accessories.",
+    "Professional manufacturer and global supplier specializing in premium Pickleball, Badminton, Tennis equipment and sports accessories.",
   url: "https://tianqifactory.com",
   email: "yuguotianqi@hotmail.com",
   phone: "+86-18618437055",
