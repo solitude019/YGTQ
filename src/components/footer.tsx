@@ -61,7 +61,7 @@ export function Footer() {
             </div>
             <p className="text-sm text-white/70 leading-relaxed">
               Professional manufacturer and global supplier specializing in
-              premium Pickleball, Ice Hockey, Beach Tennis equipment and sports
+              premium Pickleball, Badminton‌, Tennis equipment and sports
               accessories.
             </p>
             <div className="space-y-2 text-sm text-white/70">

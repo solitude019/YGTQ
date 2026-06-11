@@ -6,7 +6,7 @@ export const siteConfig = {
   name: "Beijing Yuguo Tianqi Trading Co., Ltd.",
   shortName: "YGTQ Sports",
   description:
-    "Professional manufacturer and global supplier specializing in premium Pickleball, Ice Hockey, Beach Tennis equipment and sports accessories.",
+    "Professional manufacturer and global supplier specializing in premium Pickleball, Badminton‌, Tennis equipment and sports accessories.",
   url: "https://tianqifactory.com",
   email: "yuguotianqi@hotmail.com",
   phone: "+86-18618437055",
@@ -201,20 +201,20 @@ export const products: Product[] = [
 export const heroSlides = [
   {
     image: "/factory-gate.jpg",
+    title: "HOME GROWN BRAND",
+    subtitle:
+      "Family Enterprise ODM, OEM, Independentbarnd",
+  },
+  {
+    image:"/首页-1.jpg",
     title: "Premium Pickleball Equipment",
     subtitle:
       "Professional-grade paddles, balls, and accessories for players at every level",
   },
   {
-    image:"/首页-1.jpg",
-    title: "Ice Hockey Gear",
-    subtitle:
-      "High-performance sticks, pucks, and protective gear built for the game",
-  },
-  {
     image: "/首页-2.jpg",
-    title: "Beach Tennis Collection",
+    title: "Tennis Collection",
     subtitle:
-      "Lightweight, durable rackets designed for competitive beach tennis play",
+      "Lightweight, durable rackets designed for competitive tennis play",
   },
 ];

@@ -156,7 +156,7 @@ function StatsBar() {
   return (
     <section className="bg-[#1B3A5C]">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4">
+        <div className="grid grid-cols-4 md:grid-cols-4">
           {stats.map((stat, idx) => (
             <div
               key={idx}
@@ -260,8 +260,8 @@ function FeaturedProducts() {
 
 const productCategories = [
   { slug: "pickleball", name: "Pickleball" },
-  { slug: "ice-hockey", name: "Ice Hockey" },
-  { slug: "beach-tennis", name: "Beach Tennis" },
+  { slug: "badminton‌", name: "Badminton‌" },
+  { slug: "tennis", name: "Tennis" },
   { slug: "accessories", name: "Sports Accessories" },
 ];
 
