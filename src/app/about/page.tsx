@@ -315,10 +315,10 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-2 gap-3 order-1 lg:order-2">
               {[
-                "https://sc04.alicdn.com/kf/H50c90f0792cd431fbfecc56d40ce46e5W/285632906/H50c90f0792cd431fbfecc56d40ce46e5W.jpg",
-                "https://sc04.alicdn.com/kf/H05f9e5131fcd42a3a62482cc9d83b81ee/285632906/H05f9e5131fcd42a3a62482cc9d83b81ee.jpg",
-                "https://sc04.alicdn.com/kf/Ha881f7d1cf644466b2ade210f77f01af2/285632906/Ha881f7d1cf644466b2ade210f77f01af2.jpg",
-                "https://sc04.alicdn.com/kf/H841eef1f46584e39bf6beccbfafd2459m/285632906/H841eef1f46584e39bf6beccbfafd2459m.jpg",
+                "/about/yu.png",
+                "/about/yu02.png",
+                "/about/yu03.png",
+                "/about/yu04.png",
               ].map((src, idx) => (
                 <div
                   key={idx}
