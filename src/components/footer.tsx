@@ -23,7 +23,7 @@ const footerLinks = {
     { label: "Pickleball", href: "/products?category=pickleball" },
     { label: "Shuttlecock", href: "/products?category=shuttlecock" },
     { label: "Badminton racket", href: "/products?category=badminton-racket" },
-    { label: "Beach Tennis", href: "/products?category=beach-tennis" },
+    { label: "Tennis", href: "/products?category=tennis" },
     { label: "Sports Accessories", href: "/products?category=accessories" },
   ],
   company: [
@@ -50,7 +50,7 @@ export function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10">
-                <span className="text-sm font-bold text-white">YQ</span>
+                <span className="text-sm font-bold text-white">TQ</span>
               </div>
               <div>
                 <p className="text-sm font-bold leading-tight">YGTQ Sports</p>

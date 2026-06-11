@@ -36,7 +36,8 @@ export default function AboutPage() {
   const stats = [
     { icon: Users, value: "501-1000", label: "Employees" },
     { icon: Globe, value: "150+", label: "Countries Served" },
-    { icon: Shield, value: "98.09%", label: "Response Rate" },
+    // { icon: Shield, value: "98.09%", label: "Response Rate" },
+    { icon: Shield, value: "30+", label: "Years Experience" },
     { icon: Clock, value: "≤2h", label: "Response Time" },
   ];
 
@@ -91,7 +92,7 @@ export default function AboutPage() {
       <section className="relative bg-[#1B3A5C] py-16 md:py-20 overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <Image
-            src="https://s.alicdn.com/@sc02/kf/H52accb256aa24519911ce8e94c111d93k.jpg"
+            src="/factory-gate.jpg"
             alt="Factory"
             fill
             className="object-cover"
@@ -119,7 +120,7 @@ export default function AboutPage() {
             <div className="relative">
               <div className="aspect-[4/3] overflow-hidden rounded-xl">
                 <Image
-                  src="https://s.alicdn.com/@sc02/kf/H52accb256aa24519911ce8e94c111d93k.jpg"
+                  src="/factory-gate.jpg"
                   alt="YGTQ Sports Facility"
                   width={600}
                   height={450}
@@ -127,10 +128,10 @@ export default function AboutPage() {
                   unoptimized
                 />
               </div>
-              <div className="absolute -bottom-4 -right-4 rounded-xl bg-[#E8763A] p-5 text-white shadow-lg">
+              {/* <div className="absolute -bottom-4 -right-4 rounded-xl bg-[#E8763A] p-5 text-white shadow-lg">
                 <div className="text-3xl font-bold">30+</div>
                 <div className="text-sm text-white/80">Years Experience</div>
-              </div>
+              </div> */}
             </div>
 
             <div>

@@ -269,30 +269,30 @@ const productCategories = [
 function ProductCategories() {
   const categories = [
     {
-      name: "Pickleball",
-      description: "Premium paddles, balls, nets and accessories for all skill levels",
-      image: "https://s.alicdn.com/@sc01/kf/H97d13b9a1bb04563895d50eca6d71cbfP.jpg",
-      slug: "pickleball",
+      name: "Badminton‌",
+      description: "Professional sticks, pucks, and protective gear for the game",
+      image:"/badminton‌.jpg",
+      slug: "badminton‌",
       count: 4,
     },
     {
-      name: "Ice Hockey",
-      description: "Professional sticks, pucks, and protective gear for the game",
-      image: "https://s.alicdn.com/@sc02/kf/H82f2ca4674f54985974d201f7eaa1e2cm.jpg",
-      slug: "ice-hockey",
+      name: "Pickleball",
+      description: "Premium paddles, balls, nets and accessories for all skill levels",
+      image:"/pickball.jpg",
+      slug: "pickleball",
       count: 3,
     },
     {
-      name: "Beach Tennis",
+      name: "Tennis",
       description: "Lightweight, durable rackets for competitive beach tennis play",
-      image: "https://s.alicdn.com/@sc02/kf/H0a6557af1d164551b8851bf0d232b5a3l.jpg",
-      slug: "beach-tennis",
+      image: "/tennis.jpg",
+      slug: "tennis",
       count: 2,
     },
     {
       name: "Sports Accessories",
       description: "Bags, nets, grip tapes and more to complete your setup",
-      image: "https://s.alicdn.com/@sc02/kf/Hd0a68d7ad0844acaba03b824b6b3e4b2E.jpg",
+      image: "/Accessories.jpg",
       slug: "accessories",
       count: 3,
     },
@@ -436,18 +436,13 @@ function AboutPreview() {
           <div className="relative">
             <div className="aspect-[4/3] overflow-hidden rounded-xl">
               <Image
-                src="https://s.alicdn.com/@sc02/kf/H52accb256aa24519911ce8e94c111d93k.jpg"
+                src="/factory-gate.jpg"
                 alt="YGTQ Sports Factory"
                 width={600}
                 height={450}
                 className="h-full w-full object-cover"
                 unoptimized
               />
-            </div>
-            {/* Stats overlay */}
-            <div className="absolute -bottom-4 -right-4 md:bottom-6 md:right-6 rounded-xl bg-[#E8763A] p-5 text-white shadow-lg">
-              <div className="text-3xl font-bold">30+</div>
-              <div className="text-sm text-white/80">Years of Excellence</div>
             </div>
           </div>
 

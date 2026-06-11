@@ -53,7 +53,7 @@ export default function ProductsContent() {
           <h1 className="text-3xl font-bold md:text-4xl">Our Products</h1>
           <p className="mt-2 text-white/60 max-w-xl mx-auto">
             Browse our comprehensive range of premium sports equipment for
-            Pickleball, Ice Hockey, Beach Tennis and more.
+            Pickleball, Badminton, Tennis and more.
           </p>
         </div>
       </section>
@@ -273,9 +273,9 @@ export default function ProductsContent() {
                           >
                             <Link href="/contact">Inquire Now</Link>
                           </Button>
-                          <Button asChild variant="outline" size="sm">
+                          {/* <Button asChild variant="outline" size="sm">
                             <Link href="/contact">Request Sample</Link>
-                          </Button>
+                          </Button> */}
                         </div>
                       </CardContent>
                     </div>

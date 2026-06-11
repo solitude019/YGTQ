@@ -44,7 +44,7 @@ export function Header() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1B3A5C]">
-            <span className="text-sm font-bold text-white">YQ</span>
+            <span className="text-sm font-bold text-white">TQ</span>
           </div>
           <div className="hidden sm:block">
             <p className="text-sm font-bold leading-tight text-[#1B3A5C]">
