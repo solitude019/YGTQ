@@ -271,7 +271,7 @@ function ProductCategories() {
     {
       name: "Badminton",
       description: "Professional sticks, pucks, and protective gear for the game",
-      image:"/badminton‌.jpg",
+      image: "/badminton.jpg",
       slug: "badminton",
       count: 6,
     },
